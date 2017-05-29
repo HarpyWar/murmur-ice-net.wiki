@@ -3,16 +3,17 @@
 Set `callbackAddress` = `127.0.0.1` if a server is running on the same machine, or `0.0.0.0` if connection to a remote server.
 
 
-```c#
+```C#
 var instance = new MurmurAdapter.Adapter("1.3.0").Instance;
 instance.Connect(address, port, secret, callbackAddress);
 ```
 ## Instance Callback
 Handle virtual server stop/start events.
-```с#
+```C#
 var icb = new InstanceCallbackHandler();
 instance.AddCallback(icb);
-...
+```
+```C#
 private class InstanceCallbackHandler : IInstanceCallbackHandler
 {
 	public void Started(IVirtualServer server)
@@ -28,13 +29,14 @@ private class InstanceCallbackHandler : IInstanceCallbackHandler
 
 ## VirtualServer Callback
 Handle user/channel action/state events on a specified virtual server.
-```с#
+```C#
 foreach (var server in instance.GetAllServers())
 {
 	var cb = new VirtualServerCallbackHandler();
 	server.AddCallback(cb);
 }
-...
+```
+```C#
 private class VirtualServerCallbackHandler : IVirtualServerCallbackHandler
 {
 	public void ChannelCreated(VirtualServerEntity.Channel channel, IVirtualServer server)
@@ -80,7 +82,7 @@ This is a pretty feature that extends a context menu for a whole server, user or
 ![Murmur Context Callback](http://i.imgur.com/ZVvI1sh.png)
 
 Usually this callback should be added in UserConnected event, so when a user connected we create a new menu item for his session. But you can come up with another uses.
-```с#
+```C#
 private class VirtualServerCallbackHandler : IVirtualServerCallbackHandler
 {
 	public void UserConnected(VirtualServerEntity.OnlineUser user, IVirtualServer server)
@@ -105,7 +107,7 @@ private class VirtualServerContextCallbackHandler : IVirtualServerContextCallbac
 Callback removes automatically when a user disconnect (for VirtualServerCallback and VirtualServerContextCallback) or when a virtual server stops (InstanceCallback).
 
 Sometimes you may want to remove a callback by force:
-```c#
+```C#
 string cbid = server.AddCallback(cb); // return callback id
 server.RemoveCallback(cbid);
 ```
